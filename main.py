@@ -66,7 +66,6 @@ async def analyze_meal(
     bites: Optional[int] = Form(None),
 ):
     img = await image.read()
-
     ratio = clamp(eaten_percent / 100, 0, 1)
     if bites is not None:
         ratio = clamp(bites / bites_per_meal, 0, 1)
@@ -77,7 +76,6 @@ async def analyze_meal(
 
     bmr = bmr_mifflin(height_cm, weight_kg, age, sex)
     tdee = bmr * activity
-
     eaten = total * ratio
 
     return {
